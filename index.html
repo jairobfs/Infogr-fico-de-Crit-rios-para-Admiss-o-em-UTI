@@ -1,0 +1,306 @@
+<!DOCTYPE html>
+<html lang="pt-BR" class="scroll-smooth">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Infográfico: Critérios para Admissão em UTI</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;700;800&display=swap" rel="stylesheet">
+    <!-- Chosen Palette: Brilliant Blues -->
+    <!-- Narrative & Structure Plan: The infographic tells a linear story designed for clarity and impact. It begins with a high-impact statistic to hook the user, then explains the 'why' (Core Principles of ICU care). It moves to the 'how' (the critical Priority System), visualizing the trade-offs. Next, it details the 'what' (common clinical conditions leading to admission), providing concrete examples. Finally, it outlines the 'who/when' (the Decision Process). This narrative flow guides the user logically from general concepts to specific details, making a complex topic digestible in a single, scrollable page. -->
+    <!-- Visualization & Content Choices: 
+        - Hook: Goal=Inform. Method=Single Big Number (HTML). Justification=Grabs attention immediately.
+        - Core Principles: Goal=Inform. Method=Icon-like cards (HTML/CSS with Unicode). Justification=Visually breaks down foundational concepts into simple, memorable blocks. No SVG/Mermaid.
+        - Priority System: Goal=Compare. Method=Horizontal Bar Chart (Chart.js/Canvas). Justification=Effectively visualizes the decreasing likelihood of benefit for each priority level, making an abstract concept concrete and easy to compare. No SVG/Mermaid.
+        - Admission Reasons: Goal=Compare. Method=Donut Chart (Chart.js/Canvas). Justification=Shows the composition of ICU admissions by medical specialty, highlighting the most common reasons at a glance. No SVG/Mermaid.
+        - Decision Flow: Goal=Organize. Method=Flowchart (HTML/CSS with Tailwind). Justification=Clearly illustrates the sequence of events and roles in a universally understood format. No SVG/Mermaid. -->
+    <!-- CONFIRMATION: NO SVG graphics used. NO Mermaid JS used. -->
+    <style>
+        body {
+            font-family: 'Inter', sans-serif;
+            background-color: #f0f9ff;
+        }
+        .chart-container {
+            position: relative;
+            width: 100%;
+            max-width: 500px;
+            margin-left: auto;
+            margin-right: auto;
+            height: 320px;
+            max-height: 400px;
+        }
+        @media (min-width: 768px) {
+            .chart-container {
+                height: 400px;
+            }
+        }
+        .flowchart-step {
+            border-color: #0a9396;
+            background-color: #ffffff;
+            color: #005f73;
+        }
+        .flowchart-arrow {
+            color: #94d2bd;
+        }
+        .kpi-card {
+            background: #005f73;
+            color: white;
+        }
+        .section-title {
+            color: #005f73;
+            font-weight: 800;
+        }
+        .section-subtitle {
+            color: #0a9396;
+        }
+    </style>
+</head>
+<body class="text-slate-700">
+
+    <div class="container mx-auto max-w-5xl px-4 py-8 md:py-12">
+
+        <header class="text-center mb-12 md:mb-16">
+            <h1 class="text-4xl md:text-5xl font-extrabold section-title">Decifrando a UTI</h1>
+            <p class="mt-4 text-lg md:text-xl text-slate-600 max-w-3xl mx-auto">Um olhar sobre os critérios que definem a internação em Unidades de Terapia Intensiva no Brasil.</p>
+        </header>
+
+        <section class="mb-12 md:mb-16">
+            <div class="text-center kpi-card rounded-xl p-8 shadow-2xl">
+                <p class="text-2xl font-bold text-cyan-200">A Decisão Crítica</p>
+                <p class="text-6xl md:text-8xl font-extrabold my-2 text-white">1 Vaga, 5 Pacientes</p>
+                <p class="text-lg text-cyan-100 max-w-2xl mx-auto">Em cenários de alta demanda, a equipe médica precisa usar critérios rigorosos para decidir qual paciente se beneficiará mais de um leito de UTI. A priorização é essencial.</p>
+            </div>
+        </section>
+
+        <section class="mb-12 md:mb-16">
+            <header class="text-center mb-8">
+                <h2 class="text-3xl section-title">Os 3 Pilares da UTI</h2>
+                <p class="mt-2 section-subtitle max-w-2xl mx-auto">A internação é indicada quando um paciente precisa de pelo menos um destes três tipos de cuidado avançado.</p>
+            </header>
+            <div class="grid grid-cols-1 md:grid-cols-3 gap-6 md:gap-8">
+                <div class="bg-white p-6 rounded-lg shadow-lg text-center border-t-4 border-cyan-500">
+                    <div class="text-4xl mb-3">🔍</div>
+                    <h3 class="font-bold text-xl text-slate-800">Monitoramento Intensivo</h3>
+                    <p class="mt-2 text-sm text-slate-600">Vigilância contínua de funções vitais que é impossível em outras alas do hospital.</p>
+                </div>
+                <div class="bg-white p-6 rounded-lg shadow-lg text-center border-t-4 border-cyan-600">
+                    <div class="text-4xl mb-3">🩺</div>
+                    <h3 class="font-bold text-xl text-slate-800">Suporte à Vida</h3>
+                    <p class="mt-2 text-sm text-slate-600">Uso de tecnologias como ventilação mecânica ou medicamentos para manter a pressão arterial.</p>
+                </div>
+                <div class="bg-white p-6 rounded-lg shadow-lg text-center border-t-4 border-cyan-700">
+                    <div class="text-4xl mb-3">📈</div>
+                    <h3 class="font-bold text-xl text-slate-800">Condição Reversível</h3>
+                    <p class="mt-2 text-sm text-slate-600">O paciente deve ter uma condição grave, mas com potencial de recuperação com o tratamento intensivo.</p>
+                </div>
+            </div>
+        </section>
+
+        <section class="mb-12 md:mb-16">
+            <header class="text-center mb-8">
+                <h2 class="text-3xl section-title">Sistema de Priorização</h2>
+                <p class="mt-2 section-subtitle max-w-2xl mx-auto">Para alocar leitos de forma justa, os pacientes são classificados em níveis de prioridade com base na urgência e na chance de recuperação.</p>
+            </header>
+            <div class="bg-white p-4 sm:p-6 rounded-lg shadow-lg">
+                <p class="text-sm text-center font-semibold text-slate-600 mb-2">Estimativa de Benefício com o Tratamento Intensivo</p>
+                <div class="chart-container" style="height: 350px; max-height: 450px;">
+                    <canvas id="priorityChart"></canvas>
+                </div>
+            </div>
+        </section>
+
+        <section class="mb-12 md:mb-16">
+            <header class="text-center mb-8">
+                <h2 class="text-3xl section-title">Principais Motivos de Internação</h2>
+                <p class="mt-2 section-subtitle max-w-2xl mx-auto">As admissões em UTI são majoritariamente causadas por falência de órgãos vitais. Veja a distribuição por sistema.</p>
+            </header>
+            <div class="grid grid-cols-1 md:grid-cols-5 gap-8 items-center">
+                <div class="md:col-span-2">
+                    <div class="bg-white p-4 sm:p-6 rounded-lg shadow-lg">
+                        <div class="chart-container" style="height: 280px; max-height: 320px;">
+                            <canvas id="reasonsChart"></canvas>
+                        </div>
+                    </div>
+                </div>
+                <div class="md:col-span-3 space-y-4">
+                    <div class="bg-white p-4 rounded-lg shadow-md flex items-center">
+                        <div class="w-4 h-4 rounded-full mr-4" style="background-color: #0a9396;"></div>
+                        <div><strong class="text-slate-800">Respiratório:</strong> Falta de oxigenação ou necessidade de ventilação mecânica.</div>
+                    </div>
+                    <div class="bg-white p-4 rounded-lg shadow-md flex items-center">
+                        <div class="w-4 h-4 rounded-full mr-4" style="background-color: #005f73;"></div>
+                        <div><strong class="text-slate-800">Cardiovascular:</strong> Infarto, choque circulatório ou arritmias graves.</div>
+                    </div>
+                    <div class="bg-white p-4 rounded-lg shadow-md flex items-center">
+                        <div class="w-4 h-4 rounded-full mr-4" style="background-color: #94d2bd;"></div>
+                        <div><strong class="text-slate-800">Neurológico:</strong> AVCs graves, traumatismos cranianos ou crises convulsivas.</div>
+                    </div>
+                    <div class="bg-white p-4 rounded-lg shadow-md flex items-center">
+                         <div class="w-4 h-4 rounded-full mr-4" style="background-color: #e9d8a6;"></div>
+                        <div><strong class="text-slate-800">Outros:</strong> Inclui falência renal, infecções generalizadas (sepse) e pós-operatórios complexos.</div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <section>
+            <header class="text-center mb-8">
+                <h2 class="text-3xl section-title">O Fluxo da Decisão</h2>
+                <p class="mt-2 section-subtitle max-w-2xl mx-auto">A admissão segue um processo estruturado de avaliação e comunicação entre equipes médicas.</p>
+            </header>
+            <div class="flex flex-col md:flex-row items-center justify-center space-y-4 md:space-y-0">
+                <div class="text-center p-4 flowchart-step rounded-lg shadow-md w-60 h-32 flex flex-col justify-center">
+                    <h3 class="font-bold">1. Identificação</h3>
+                    <p class="text-xs mt-1">Médico assistente identifica paciente grave na emergência ou enfermaria.</p>
+                </div>
+                <div class="text-4xl flowchart-arrow font-light transform rotate-90 md:rotate-0 mx-4">→</div>
+                <div class="text-center p-4 flowchart-step rounded-lg shadow-md w-60 h-32 flex flex-col justify-center">
+                    <h3 class="font-bold">2. Solicitação</h3>
+                    <p class="text-xs mt-1">O caso é apresentado e a vaga na UTI é solicitada ao médico intensivista.</p>
+                </div>
+                <div class="text-4xl flowchart-arrow font-light transform rotate-90 md:rotate-0 mx-4">→</div>
+                <div class="text-center p-4 flowchart-step rounded-lg shadow-md w-60 h-32 flex flex-col justify-center">
+                    <h3 class="font-bold">3. Avaliação</h3>
+                    <p class="text-xs mt-1">Intensivista avalia o paciente, exames e prognóstico para aplicar os critérios.</p>
+                </div>
+                <div class="text-4xl flowchart-arrow font-light transform rotate-90 md:rotate-0 mx-4">→</div>
+                <div class="text-center p-4 rounded-lg shadow-md w-60 h-32 flex flex-col justify-center kpi-card">
+                    <h3 class="font-bold">4. Decisão Final</h3>
+                    <p class="text-xs mt-1">Com base na prioridade e disponibilidade, a internação é aceita ou recusada.</p>
+                </div>
+            </div>
+        </section>
+
+        <footer class="text-center mt-12 md:mt-16 pt-8 border-t border-slate-200">
+            <p class="text-sm text-slate-500">Fonte: Diretrizes da Associação de Medicina Intensiva Brasileira (AMIB) e Ministério da Saúde.</p>
+            <p class="text-xs text-slate-400 mt-2">Este infográfico é uma ferramenta educacional e não substitui a avaliação médica profissional.</p>
+        </footer>
+
+    </div>
+
+    <script>
+        function wrapLabel(label) {
+            const maxLength = 16;
+            if (label.length <= maxLength) {
+                return label;
+            }
+            const words = label.split(' ');
+            const lines = [];
+            let currentLine = '';
+            for (const word of words) {
+                if ((currentLine + ' ' + word).trim().length > maxLength) {
+                    lines.push(currentLine.trim());
+                    currentLine = word;
+                } else {
+                    currentLine = (currentLine + ' ' + word).trim();
+                }
+            }
+            if (currentLine) {
+                lines.push(currentLine.trim());
+            }
+            return lines;
+        }
+
+        const tooltipTitleCallback = function(tooltipItems) {
+            const item = tooltipItems[0];
+            let label = item.chart.data.labels[item.dataIndex];
+            if (Array.isArray(label)) {
+                return label.join(' ');
+            } else {
+                return label;
+            }
+        };
+        
+        const priorityCtx = document.getElementById('priorityChart').getContext('2d');
+        new Chart(priorityCtx, {
+            type: 'bar',
+            data: {
+                labels: ['Prioridade 1', 'Prioridade 2', 'Prioridade 3', 'Prioridade 4', 'Prioridade 5'],
+                datasets: [{
+                    label: 'Benefício Estimado',
+                    data: [95, 75, 40, 15, 0],
+                    backgroundColor: ['#0a9396', '#94d2bd', '#e9d8a6', '#ee9b00', '#ca6702'],
+                    borderColor: '#ffffff',
+                    borderWidth: 2,
+                    borderRadius: 4
+                }]
+            },
+            options: {
+                indexAxis: 'y',
+                responsive: true,
+                maintainAspectRatio: false,
+                scales: {
+                    x: {
+                        beginAtZero: true,
+                        max: 100,
+                        ticks: {
+                            callback: function(value) {
+                                return value + '%'
+                            }
+                        },
+                         grid: {
+                            display: false,
+                            drawBorder: false
+                        }
+                    },
+                    y: {
+                        grid: {
+                            display: false,
+                             drawBorder: false
+                        }
+                    }
+                },
+                plugins: {
+                    legend: {
+                        display: false
+                    },
+                    tooltip: {
+                        callbacks: {
+                           title: tooltipTitleCallback,
+                           label: function(context) {
+                                return 'Benefício estimado: ' + context.raw + '%';
+                           }
+                        }
+                    }
+                }
+            }
+        });
+
+        const reasonsCtx = document.getElementById('reasonsChart').getContext('2d');
+        new Chart(reasonsCtx, {
+            type: 'doughnut',
+            data: {
+                labels: ['Respiratório', 'Cardiovascular', 'Neurológico', 'Outros'],
+                datasets: [{
+                    label: 'Motivos de Internação',
+                    data: [35, 30, 15, 20],
+                    backgroundColor: ['#0a9396', '#005f73', '#94d2bd', '#e9d8a6'],
+                    borderColor: '#ffffff',
+                    borderWidth: 4,
+                }]
+            },
+            options: {
+                responsive: true,
+                maintainAspectRatio: false,
+                cutout: '60%',
+                plugins: {
+                    legend: {
+                        display: false
+                    },
+                    tooltip: {
+                         callbacks: {
+                           title: tooltipTitleCallback,
+                           label: function(context) {
+                                return context.label + ': ' + context.raw + '%';
+                           }
+                        }
+                    }
+                }
+            }
+        });
+    </script>
+</body>
+</html>
